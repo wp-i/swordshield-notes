@@ -1,36 +1,10 @@
-<p align="center">
-  <img src="src/assets/product-mark.png" width="112" alt="剑盾纪事 Logo">
-</p>
+# 剑盾纪事
 
-<h1 align="center">剑盾纪事</h1>
+Windows 桌面上的双栏任务看板。「剑」放想主动推进的事，「盾」放要持续守住的事。任务、顺序和移除历史都保存在本机。
 
-<p align="center">
-  一款安静待在 Windows 桌面的双分组任务看板。纯本地、不抢焦点，用剑与盾整理需要推进和需要守住的事情。
-</p>
+[下载 Windows x64 安装包](https://github.com/wp-i/swordshield-notes/releases/latest) · [使用方法](#使用方法) · [界面预览](#界面预览)
 
-<p align="center">
-  A passive, local-first desktop widget, task manager and two-column kanban board for Windows.
-</p>
-
-<p align="center">
-  <a href="https://github.com/wp-i/swordshield-notes/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/wp-i/swordshield-notes?display_name=tag&sort=semver"></a>
-  <a href="https://github.com/wp-i/swordshield-notes/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/wp-i/swordshield-notes/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Windows" src="https://img.shields.io/badge/Windows-10%2F11-0078D4?logo=windows">
-  <img alt="Tauri" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
-</p>
-
-## 亮点
-
-- **真正不打扰的桌面组件**：默认位于普通窗口下方，不置顶，不进入任务栏与 Alt+Tab；只有明确编辑文字时才获取焦点。
-- **看板与图标两种形态**：`480 × 600` 双栏看板可缩成 `52 × 52` 单 Logo，单击即可恢复。
-- **剑与盾的双分组心智**：两个固定分组分别承载“主动推进”和“持续守住”的任务，不用维护复杂标签体系。
-- **快速整理**：分组内添加、直接编辑、同组排序和跨组拖拽都在一块小看板里完成。
-- **纯本地、无账号**：任务、顺序和移除历史保存在本机 SQLite；没有云端、账户、追踪或协作服务。
-- **克制的移除流程**：两次点击确认移除，避免弹窗打断；移除后进入只读历史，仍可回看行动轨迹。
-- **完整 Windows 使用入口**：NSIS 安装包、桌面快捷方式、开始菜单入口和当前用户开机启动。
-
-## 截图
+## 界面预览
 
 | 主看板 | 移除历史 |
 | --- | --- |
@@ -38,7 +12,7 @@
 
 ## 下载与安装
 
-前往 [Releases](https://github.com/wp-i/swordshield-notes/releases/latest) 下载 `Sword-Shield-Chronicle_*_x64-setup.exe`，双击安装即可。
+前往 [Releases](https://github.com/wp-i/swordshield-notes/releases/latest) 下载 v0.1.0 的 `Sword-Shield-Chronicle_0.1.0_x64-setup.exe`，双击安装即可。
 
 当前为早期预览版，仅提供 Windows 10/11 x64 安装包。安装包尚未购买代码签名证书，Windows 可能显示来源提示；请只从本仓库 Release 下载并核对发布页哈希。
 
@@ -54,7 +28,7 @@
 
 Windows 11 的结论仅覆盖已执行的 x64 安装包路径，不代表 ARM64 或所有企业安全策略环境已经通过。若桌面目录中存在快捷方式但桌面没有显示图标，请同时检查 Windows 的“显示桌面图标”设置。
 
-## 使用方式
+## 使用方法
 
 1. 在剑或盾所在栏输入任务，按 `Enter` 添加。
 2. 双击任务标题进行编辑。
@@ -72,12 +46,12 @@ Windows 11 的结论仅覆盖已执行的 x64 安装包路径，不代表 ARM64 
 
 窗口控制、领域状态和持久化分别维护边界，React 组件只消费快照并提交命令，不作为第二份数据源。
 
-## 本地开发
+## 本地运行
 
 需要 Node.js、Rust stable、Microsoft C++ Build Tools 和 WebView2。
 
 ```bash
-npm install
+npm ci
 npm run tauri dev
 ```
 
