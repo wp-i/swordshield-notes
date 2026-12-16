@@ -1,8 +1,8 @@
 # 剑盾纪事
 
-Windows 桌面上的双栏任务看板。「剑」放想主动推进的事，「盾」放要持续守住的事。任务、顺序和移除历史都保存在本机。
+一款像素风的 Windows 桌面任务看板。「剑」放想主动推进的事，「盾」放要持续守住的事。看板平时留在普通窗口下方，编辑文字时才获取焦点。任务、顺序和移除历史都保存在本机。
 
-[下载 Windows x64 安装包](https://github.com/wp-i/swordshield-notes/releases/latest) · [使用方法](#使用方法) · [界面预览](#界面预览)
+[下载 Windows x64 预览版](https://github.com/wp-i/swordshield-notes/releases/tag/v0.1.0) · [界面预览](#界面预览) · [使用方法](#使用方法) · [从源码运行](#本地运行)
 
 ## 界面预览
 
@@ -12,11 +12,16 @@ Windows 桌面上的双栏任务看板。「剑」放想主动推进的事，「
 
 ## 下载与安装
 
-前往 [Releases](https://github.com/wp-i/swordshield-notes/releases/latest) 下载 v0.1.0 的 `Sword-Shield-Chronicle_0.1.0_x64-setup.exe`，双击安装即可。
+1. 打开 [v0.1.0 发布页](https://github.com/wp-i/swordshield-notes/releases/tag/v0.1.0)，下载 `Sword-Shield-Chronicle_0.1.0_x64-setup.exe`。预览版仅提供 Windows 10/11 x64 安装包。
+2. 安装包尚未签名，Windows 可能显示来源提示。可在下载目录打开 PowerShell，运行下方命令，将输出的 `Hash` 与发布页的 SHA256 核对，确认一致后再双击安装。
 
-当前为早期预览版，仅提供 Windows 10/11 x64 安装包。安装包尚未购买代码签名证书，Windows 可能显示来源提示；请只从本仓库 Release 下载并核对发布页哈希。
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Sword-Shield-Chronicle_0.1.0_x64-setup.exe
+```
 
-安装包会为当前用户创建桌面快捷方式和开始菜单入口，并默认加入当前用户的开机启动项。桌面快捷方式是关闭这个无任务栏、无托盘组件后的主要重新启动入口，因此安装器会检查它是否真实创建成功。
+首次安装默认启用当前用户的开机启动。看板没有任务栏或托盘入口，关闭后可通过桌面快捷方式或开始菜单重新打开。
+
+[安装包对应的使用说明](https://github.com/wp-i/swordshield-notes/blob/v0.1.0/README.md)与当前开发版有差异。上方截图来自 `main` 分支。长标题滚动提示、多行编辑和桌面快捷方式检查等[后续改动](https://github.com/wp-i/swordshield-notes/compare/v0.1.0...main)尚未包含在 v0.1.0 安装包中。如需体验，请[从源码运行](#本地运行)。
 
 ## Windows 兼容性
 
@@ -48,16 +53,20 @@ Windows 11 的结论仅覆盖已执行的 x64 安装包路径，不代表 ARM64 
 
 ## 本地运行
 
-需要 Node.js、Rust stable、Microsoft C++ Build Tools 和 WebView2。
+建议使用与 CI 一致的 Node.js 22（最新补丁版）。另需 npm、Rust 稳定版、Microsoft C++ 生成工具和 WebView2。已下载源码可直接在仓库根目录从 `npm ci` 开始。
 
-```bash
+```powershell
+git clone https://github.com/wp-i/swordshield-notes.git
+Set-Location swordshield-notes
 npm ci
 npm run tauri dev
 ```
 
+需要保存任务时，请使用上面的桌面启动命令。单独运行 `npm run dev` 可以在浏览器预览看板，但任务只保存在内存中，刷新页面后会清空。
+
 常用检查：
 
-```bash
+```powershell
 npm test
 npm run build
 cargo test --manifest-path src-tauri/Cargo.toml
@@ -68,7 +77,7 @@ npm run tauri build
 
 ## 隐私
 
-剑盾纪事不需要注册账号，也不会主动联网同步任务。应用数据保存在 Tauri 应用标识对应的本地数据目录中。WebView2 缺失时，Windows 安装流程可能需要联网获取运行环境。
+剑盾纪事不需要注册账号，也不会主动联网同步任务。Windows 下的数据库通常位于 `%APPDATA%\com.swordshieldnotes.desktop\board.sqlite3`。WebView2 缺失时，Windows 安装流程可能需要联网获取运行环境。
 
 ## 参与贡献
 
